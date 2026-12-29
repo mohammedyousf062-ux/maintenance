@@ -1,3 +1,44 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body, .min-h-screen { background: #e5e7eb !important; color: #1f2937; }
+
+/* dark blue top bar */
+nav { background: #1e3a5f !important; }
+nav .shrink-0 svg, nav .space-x-8 a, nav button { color: #fff !important; }
+nav button.inline-flex { background: transparent !important; }
+nav > div.sm\:hidden { background: #fff; }
+
+/* task cards */
+section .bg-white.rounded {
+    border-radius: 14px;
+    border-left: 6px solid #1e3a5f;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .1);
+}
+
+/* buttons and fields */
+button[type="submit"], a.bg-gray-800 {
+    background-color: #1e3a5f;
+    color: #fff;
+    border-radius: 10px;
+    min-height: 44px;
+}
+button[type="submit"]:hover, a.bg-gray-800:hover { background-color: #152a45; }
+button.bg-red-600 { background-color: #b91c1c; }
+input, select { border-radius: 10px !important; min-height: 44px; }
+
+/* every text link or text button becomes a box */
+a.underline, button.underline, summary {
+    display: inline-block;
+    background: #4b5563;
+    color: #fff !important;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-top: 6px;
+    cursor: pointer;
+}
+a.underline:hover, button.underline:hover, summary:hover {
+    background: #374151;
+}
