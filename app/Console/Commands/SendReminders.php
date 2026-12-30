@@ -44,14 +44,16 @@ class SendReminders extends Command
                     }
 
                     try {
-                        $text = "{$task->name} is due on {$task->next_due_date}.";
+                        $lang = $user->locale ?? 'en';
+                        $text = __(':name is due on :date.', ['name' => $task->name, 'date' => $task->next_due_date], $lang);
+                        $title = __('Reminder: :name', ['name' => $task->name], $lang);
                         $method = DB::table('reminder_preferences')->where('user_id', $user->id)->value('method') ?? 'email';
                         if ($method === 'browser') {
-                            if (! app(PushSender::class)->send($user->id, "Reminder: {$task->name}", $text)) {
+                            if (! app(PushSender::class)->send($user->id, $title, $text)) {
                                 throw new RuntimeException("No browser accepted the reminder for user {$user->id}");
                             }
                         } else {
-                            Mail::raw($text, fn ($m) => $m->to($user->email)->subject("Reminder: {$task->name}"));
+                            Mail::raw($text, fn ($m) => $m->to($user->email)->subject($title));
                         }
                         $status = 'sent';
                         $sent++;

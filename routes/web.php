@@ -34,3 +34,14 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::get('/lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['ar', 'en'], true), 404);
+    session(['locale' => $locale]);
+    if ($user = request()->user()) {
+        $user->locale = $locale;
+        $user->save();
+    }
+
+    return back();
+})->name('lang');

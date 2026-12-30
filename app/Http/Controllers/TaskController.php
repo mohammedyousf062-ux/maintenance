@@ -35,7 +35,7 @@ class TaskController extends Controller
     {
         $template = DB::table('starter_templates')->find($request->integer('template'));
         $task = new Task($template ? [
-            'name' => $template->name,
+            'name' => __($template->name),
             'category' => $template->category,
             'interval_value' => $template->interval_value,
             'interval_type' => $template->interval_type,

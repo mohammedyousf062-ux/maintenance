@@ -18,8 +18,8 @@ async function enablePush(button) {
             body: JSON.stringify(sub),
         });
         if (!res.ok) throw new Error('The server did not save it.');
-        status.textContent = 'This browser can now receive reminders.';
+        status.textContent = button.dataset.ok;
     } catch (e) {
-        status.textContent = 'Could not enable: ' + e.message;
+        status.textContent = button.dataset.fail + ' ' + e.message;
     }
 }

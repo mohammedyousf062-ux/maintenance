@@ -34,7 +34,7 @@ class HouseholdController extends Controller
         $household = Household::where('invite_code', Str::upper(trim($data['invite_code'])))->first();
 
         if (! $household) {
-            return back()->withErrors(['invite_code' => 'No household has this code.']);
+            return back()->withErrors(['invite_code' => __('No household has this code.')]);
         }
         $this->assign($request, $household);
 
